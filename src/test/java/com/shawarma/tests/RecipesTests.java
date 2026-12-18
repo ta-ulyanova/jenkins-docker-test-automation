@@ -4,6 +4,7 @@ import com.shawarma.clients.RecipeClient;
 import com.shawarma.specs.RequestSpecFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -24,6 +25,8 @@ public class RecipesTests extends BaseTest {
         recipeClient = new RecipeClient(RequestSpecFactory.getDefaultSpec());
     }
 
+    @Tag("smoke")
+    @Tag("regression")
     @DisplayName("Should return the default page of recipes without query parameters")
     @Test
     public void shouldReturnDefaultPageOfRecipes() {
@@ -38,6 +41,7 @@ public class RecipesTests extends BaseTest {
                 .body("content.id", everyItem(notNullValue()));
     }
 
+    @Tag("regression")
     @DisplayName("Should return recipes matching the search query")
     @ParameterizedTest(name = "[{index}] Search query: {0}")
     @ValueSource(strings = {"CUCUMBER BOSS XXL", "Комбо"})
@@ -50,6 +54,7 @@ public class RecipesTests extends BaseTest {
                 .body("content.name", everyItem(containsString(searchQuery)));
     }
 
+    @Tag("regression")
     @DisplayName("Should return an empty list when no recipes match the search query")
     @Test
     public void shouldReturnEmptyListForNonMatchingQuery() {
@@ -60,5 +65,16 @@ public class RecipesTests extends BaseTest {
                 .then()
                 .statusCode(200)
                 .body("content", empty());
+    }
+
+    @Tag("demo-failure")
+    @DisplayName("Should return 20 recipes per page by default")
+    @Test
+    public void shouldReturnTwentyRecipesPerPageByDefault() {
+
+        recipeClient.getRecipes()
+                .then()
+                .statusCode(200)
+                .body("pageable.pageSize", is(20));
     }
 }

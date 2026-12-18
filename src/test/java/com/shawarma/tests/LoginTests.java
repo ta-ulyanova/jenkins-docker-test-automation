@@ -6,6 +6,7 @@ import com.shawarma.models.LoginRequest;
 import com.shawarma.specs.RequestSpecFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.Matchers.*;
@@ -22,6 +23,8 @@ public class LoginTests extends BaseTest {
         authClient = new AuthClient(RequestSpecFactory.getJsonSpec());
     }
 
+    @Tag("smoke")
+    @Tag("regression")
     @DisplayName("Should return a JWT for valid credentials")
     @Test
     public void userShouldBeAbleToLoginWithValidCreds() {
