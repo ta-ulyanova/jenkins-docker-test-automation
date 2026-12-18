@@ -1,0 +1,67 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Compiled Java files
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+*.log.gz
+logs/
+
+# Allure
+allure-results/
+allure-report/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.properties
+config-local.properties
+
+# Credentials and secrets
+credentials/
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+
+# Jenkins
+jenkins_home/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
