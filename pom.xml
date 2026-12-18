@@ -5,9 +5,14 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>ThreadQa</artifactId>
+    <groupId>com.shawarma</groupId>
+    <artifactId>jenkins-docker-test-automation</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <name>Jenkins Docker Test Automation</name>
+    <description>
+        Dockerized Jenkins CI pipeline for automated REST API testing
+        with Java, JUnit 5 and REST Assured.
+    </description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
